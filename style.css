@@ -1,0 +1,77 @@
+/* Custom styles for CompostGuard Dashboard */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card hover effect */
+.shadow-md {
+    transition: all 0.3s ease;
+}
+
+/* Chart container */
+.chart-container {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+/* Alert status badges */
+.alert-status {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.alert-critical {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.alert-warning {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.alert-info {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+/* Trend indicators */
+.trend-up {
+    color: #ef4444;
+}
+
+.trend-down {
+    color: #10b981;
+}
+
+.trend-neutral {
+    color: #64748b;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}

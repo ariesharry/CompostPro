@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Sistem Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">Advanced Analytics</h1>
+                <p class="text-gray-600">Historical data and performance insights</p>
+            </div>
+            <div class="mt-4 md:mt-0">
+                <div class="relative">
+                    <select class="appearance-none bg-white border border-gray-300 rounded-md py-2 pl-3 pr-8 text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                        <option>Last 7 days</option>
+                        <option>Last 30 days</option>
+                        <option>Last 90 days</option>
+                        <option>Custom range</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <i data-feather="chevron-down" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Temperature Distribution</h3>
+                <div class="h-80">
+                    <canvas id="temp-distribution-chart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Humidity Distribution</h3>
+                <div class="h-80">
+                    <canvas id="hum-distribution-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Correlation Analysis</h3>
+            <div class="h-96">
+                <canvas id="correlation-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Alert Statistics</h3>
+                <div class="h-64">
+                    <canvas id="alert-chart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Performance Metrics</h3>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Optimal Conditions Duration</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                            <div class="bg-green-600 h-2.5 rounded-full" style="width: 78%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">78% of time in optimal range</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Average Temperature</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                            <div class="bg-red-600 h-2.5 rounded-full" style="width: 52%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">52.3°C average (optimal: 35-60°C)</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Average Humidity</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 65%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">65.1% average (optimal: 40-60%)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script>
+        feather.replace();
+        
+        // Initialize charts when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Temperature Distribution Chart
+            const tempDistCtx = document.getElementById('temp-distribution-chart').getContext('2d');
+            new Chart(tempDistCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['<30°C', '30-40°C', '40-50°C', '50-60°C', '60-65°C', '>65°C'],
+                    datasets: [{
+                        label: 'Temperature Distribution',
+                        data: [5, 15, 25, 30, 20, 5],
+                        backgroundColor: [
+                            '#93c5fd',
+                            '#60a5fa',
+                            '#3b82f6',
+                            '#2563eb',
+                            '#1d4ed8',
+                            '#1e40af'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Percentage of Time'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Humidity Distribution Chart
+            const humDistCtx = document.getElementById('hum-distribution-chart').getContext('2d');
+            new Chart(humDistCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['<40%', '40-50%', '50-60%', '60-70%', '>70%'],
+                    datasets: [{
+                        label: 'Humidity Distribution',
+                        data: [8, 22, 40, 25, 5],
+                        backgroundColor: [
+                            '#a5b4fc',
+                            '#818cf8',
+                            '#6366f1',
+                            '#4f46e5',
+                            '#4338ca'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+
+            // Correlation Chart
+            const correlationCtx = document.getElementById('correlation-chart').getContext('2d');
+            new Chart(correlationCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Temperature vs Humidity',
+                        data: Array.from({length: 50}, () => ({
+                            x: Math.floor(Math.random() * 30) + 35,
+                            y: Math.floor(Math.random() * 30) + 40
+                        })),
+                        backgroundColor: '#10b981',
+                        pointRadius: 8,
+                        pointHoverRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Temperature (°C)'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Humidity (%)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Alert Chart
+            const alertCtx = document.getElementById('alert-chart').getContext('2d');
+            new Chart(alertCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [
+                        {
+                            label: 'Temperature Alerts',
+                            data: [2, 3, 1, 4, 2, 1, 0],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Humidity Alerts',
+                            data: [1, 2, 1, 3, 2, 1, 1],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Alerts'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
