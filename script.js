@@ -1,3 +1,23 @@
+// Telegram Bot Configuration
+const TELEGRAM_TOKEN = "8154827595:AAGZBF2TbzIyYSaT3e0YCrSJ1TFEwjxyxOI"; // ganti dengan token botmu
+const TELEGRAM_CHAT_ID = "838653677"; // ganti dengan chat IDmu
+
+function sendTelegramAlert(message) {
+    fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+            parse_mode: 'HTML'
+        })
+    })
+    .then(res => res.json())
+    .then(data => console.log("Telegram alert sent:", data))
+    .catch(err => console.error("Telegram alert error:", err));
+}
+
+
 // Main application script for CompostGuard Dashboard
 document.addEventListener('DOMContentLoaded', function() {
 
@@ -206,6 +226,9 @@ document.addEventListener('DOMContentLoaded', function() {
             };
             activeAlerts.push(alert);
             allAlerts.unshift({...alert});
+            // ✨ Kirim notifikasi Telegram
+            const msg = `🚨 <b>${type}</b> detected!\nSensor: ${sensor}\nValue: ${alert.value}\nSeverity: ${severity}\nTime: ${alert.time}`;
+            sendTelegramAlert(msg);
         }
     }
 
